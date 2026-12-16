@@ -7,9 +7,10 @@ and other basic libraries.
 
 ## Archival
 
-The archival component maintains a MySQL database of historical game data
+The archival component maintains a MariaDB database of historical game data
 alongside the GSP's main state, which is *append-only*, such as recording
-events chronologically.  Game logic can record entities and events
+events chronologically.  MySQL servers are not supported, as rows are written
+with batch parameter binding.  Game logic can record entities and events
 while processing blocks, and the archival data is updated and rolled back
 together with the chain.  Application-specific tables and schema setup are
 provided by a game-specific `xaya::Archival` subclass.
